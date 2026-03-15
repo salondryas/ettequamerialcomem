@@ -1,0 +1,89 @@
+/* styles/global.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Palette chaude, non-clinique */
+    --color-background:   #FDFBF7;  /* Crème douce */
+    --color-card-bg:      #FFFFFF;
+    --color-warm:         #F5EDD8;  /* Beige chaud */
+    --color-warm-border:  #EAD9B8;
+
+    /* Vert sauge principal */
+    --color-primary:      #6B8F71;
+    --color-primary-dark: #5A7860;
+    --color-primary-light:#A8C4A2;
+    --color-primary-bg:   #EEF5EF;
+    --color-primary-mid:  #D5E9D7;
+
+    /* Brun chaud – actions secondaires (aidant) */
+    --color-secondary:    #8B7355;
+    --color-secondary-bg: #F5EDD8;
+
+    /* Texte */
+    --color-text:         #1A1A1A;
+    --color-text-muted:   #666666;
+
+    /* Typographie — taille min 18px (1.125rem) pour le résident */
+    --font-size-title:    3rem;      /* 48px */
+    --font-size-subtitle: 2rem;      /* 32px */
+    --font-size-text:     1.5rem;    /* 24px */
+    --font-size-body:     1.125rem;  /* 18px minimum */
+
+    /* Espacements & bords */
+    --border-radius:      16px;
+    --border-radius-lg:   24px;
+    --spacing-large:      3rem;
+    --spacing-medium:     1.5rem;
+    --spacing-small:      0.75rem;
+}
+
+/* =====================================================
+   ACCESSIBILITÉ — taille de police
+   Appliquée via data-font-size sur <html>
+   ===================================================== */
+html[data-font-size="grand"] {
+    font-size: 20px;
+}
+html[data-font-size="tres-grand"] {
+    font-size: 26px;
+}
+
+/* =====================================================
+   ACCESSIBILITÉ — contraste élevé
+   Appliquée via data-contrast="high" sur <html>
+   ===================================================== */
+html[data-contrast="high"] {
+    --color-background:   #111111;
+    --color-card-bg:      #1E1E1E;
+    --color-warm:         #1A1510;
+    --color-warm-border:  #3A2E20;
+    --color-primary:      #7FB584;
+    --color-primary-dark: #A8C4A2;
+    --color-primary-light:#4A7050;
+    --color-primary-bg:   #0E2012;
+    --color-primary-mid:  #1A3020;
+    --color-secondary:    #C4A87A;
+    --color-secondary-bg: #1A1510;
+    --color-text:         #F5F5F5;
+    --color-text-muted:   #AAAAAA;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', 'Arial', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-size: var(--font-size-body);
+    line-height: 1.5;
+}
