@@ -3,120 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MemoClair - Profil</title>
+    <title>MemoClair - Profil de Patient</title>
     <link rel="stylesheet" href="../../styles/global.css">
-    <link rel="stylesheet" href="dashboard.css">
     <link rel="stylesheet" href="profile.css">
+    <script src="../../components/mc-navbar.js" defer></script>
 </head>
 <body class="aidant-body">
 
-<nav class="navbar">
-    <div class="navbar__logo">MemoClair</div>
-    <div class="navbar__links">
-        <a href="dashboard.html"                class="nav-item">Tableau de bord</a>
-        <a href="profile.html"                  class="nav-item active">Profil</a>
-        <a href="media.html"                    class="nav-item">Médias</a>
-        <a href="../statistics/statistics.html" class="nav-item">Statistiques</a>
-        <a href="../index/index.html"           class="nav-item btn-logout">Déconnexion</a>
-    </div>
-</nav>
+<mc-navbar active="profile" dir="aidant"></mc-navbar>
 
 <main class="profile-container">
-
     <header class="profile-header">
-        <h1 class="profile-title">Profil de Jean-Pierre</h1>
-        <p class="profile-subtitle">Ces informations permettent d'adapter les jeux à la personne.</p>
+        <h1 class="profile-title">Profil de <span id="patient-name">Marcel</span></h1>
+        <p class="profile-subtitle">
+            Préparez une séance courte et adaptée en répondant à cinq repères simples.
+        </p>
     </header>
 
-    <form class="profile-form" id="profile-form" novalidate>
+    <section class="question-card">
+        <div class="card-header">
+            <span class="question-number">1</span>
+            <h3 class="question-label">Repères cliniques</h3>
+        </div>
 
-        <!-- Q1 : Stade estimé -->
-        <article class="question-card">
-            <div class="question-number">1</div>
-            <h2 class="question-label">Stade estimé de la maladie</h2>
-            <div class="radio-group" role="group" aria-label="Stade de la maladie">
-                <label class="radio-option">
-                    <input type="radio" name="stade" value="leger">
-                    <span class="radio-custom" aria-hidden="true"></span>
-                    <span class="radio-text">Léger</span>
-                </label>
-                <label class="radio-option">
-                    <input type="radio" name="stade" value="modere" checked>
-                    <span class="radio-custom" aria-hidden="true"></span>
-                    <span class="radio-text">Modéré</span>
-                </label>
-                <label class="radio-option">
-                    <input type="radio" name="stade" value="avance">
-                    <span class="radio-custom" aria-hidden="true"></span>
-                    <span class="radio-text">Avancé</span>
-                </label>
+        <div class="question-block">
+            <p class="block-label">Stade observé</p>
+            <div class="chips-group" data-field="stage">
+                <button class="chip" data-value="leger" type="button">Léger</button>
+                <button class="chip active" data-value="modere" type="button">Modéré</button>
+                <button class="chip" data-value="avance" type="button">Avancé</button>
             </div>
-        </article>
+        </div>
 
-        <!-- Q2 : Troubles visuels -->
-        <article class="question-card">
-            <div class="question-number">2</div>
-            <h2 class="question-label">Troubles visuels connus ?</h2>
-            <div class="oui-non-group" role="group" aria-label="Troubles visuels">
-                <button type="button" class="oui-non-btn" data-name="visuel" data-value="oui">Oui</button>
-                <button type="button" class="oui-non-btn active" data-name="visuel" data-value="non">Non</button>
+        <div class="question-block">
+            <p class="block-label">Troubles visuels</p>
+            <div class="chips-group" data-field="vision">
+                <button class="chip active" data-value="leger" type="button">Légers</button>
+                <button class="chip" data-value="modere" type="button">Modérés</button>
+                <button class="chip" data-value="important" type="button">Importants</button>
             </div>
-            <input type="hidden" name="visuel" value="non">
-        </article>
+        </div>
 
-        <!-- Q3 : Difficultés motrices -->
-        <article class="question-card">
-            <div class="question-number">3</div>
-            <h2 class="question-label">Difficultés motrices ou tremblements ?</h2>
-            <div class="oui-non-group" role="group" aria-label="Difficultés motrices">
-                <button type="button" class="oui-non-btn active" data-name="moteur" data-value="oui">Oui</button>
-                <button type="button" class="oui-non-btn" data-name="moteur" data-value="non">Non</button>
+        <div class="question-block">
+            <p class="block-label">Difficultés motrices</p>
+            <div class="chips-group" data-field="motor">
+                <button class="chip active" data-value="leger" type="button">Légères</button>
+                <button class="chip" data-value="modere" type="button">Modérées</button>
+                <button class="chip" data-value="important" type="button">Importantes</button>
             </div>
-            <input type="hidden" name="moteur" value="oui">
-        </article>
+        </div>
+    </section>
 
-        <!-- Q4 : Thèmes -->
-        <article class="question-card">
-            <div class="question-number">4</div>
-            <h2 class="question-label">Thèmes qui éveillent la personne</h2>
-            <div class="chips-group" role="group" aria-label="Thèmes préférés">
-                <button type="button" class="chip active" data-value="cuisine">Cuisine</button>
-                <button type="button" class="chip"        data-value="musique">Musique</button>
-                <button type="button" class="chip active" data-value="nature">Nature</button>
-                <button type="button" class="chip active" data-value="famille">Famille</button>
-                <button type="button" class="chip"        data-value="voyage">Voyage</button>
-                <button type="button" class="chip"        data-value="metier">Métier</button>
-            </div>
-            <p class="chips-hint" id="chips-hint">3 thème(s) sélectionné(s)</p>
-            <input type="hidden" name="themes" id="themes-input" value="cuisine,nature,famille">
-        </article>
+    <section class="question-card">
+        <div class="card-header">
+            <span class="question-number">2</span>
+            <h3 class="question-label">Thèmes porteurs</h3>
+        </div>
 
-        <!-- Q5 : Durée d'attention -->
-        <article class="question-card">
-            <div class="question-number">5</div>
-            <h2 class="question-label">Durée maximale d'attention estimée</h2>
-            <div class="slider-wrap">
-                <input type="range" id="duree-slider" name="duree" min="5" max="30" step="5" value="15"
-                       aria-label="Durée en minutes">
-                <div class="slider-labels">
-                    <span>5 min</span>
-                    <span class="slider-value" id="slider-value">15 min</span>
-                    <span>30 min</span>
-                </div>
-            </div>
-        </article>
-
-        <!-- Bouton enregistrer -->
-        <button type="submit" class="btn-save" id="btn-save">
-            Enregistrer le profil
-        </button>
-
-        <p class="save-confirm" id="save-confirm" aria-live="polite" hidden>
-            ✓ Profil enregistré avec succès !
+        <p class="card-copy">
+            Choisissez les univers qui donnent le plus facilement envie de parler ou de rester engagé.
         </p>
 
-    </form>
+        <div class="chips-group themes-group" id="themes-group">
+            <button class="chip active" data-theme="famille" type="button">Famille</button>
+            <button class="chip active" data-theme="quotidien" type="button">Quotidien</button>
+            <button class="chip" data-theme="musique" type="button">Musique</button>
+            <button class="chip" data-theme="enfance" type="button">Enfance</button>
+            <button class="chip" data-theme="metier" type="button">Métier</button>
+            <button class="chip" data-theme="lieux" type="button">Lieux connus</button>
+        </div>
+    </section>
 
+    <section class="question-card">
+        <div class="card-header">
+            <span class="question-number">3</span>
+            <h3 class="question-label">Durée d'attention</h3>
+        </div>
+
+        <div class="chips-group" data-field="attention">
+            <button class="chip active" data-value="5" type="button">5 min</button>
+            <button class="chip" data-value="10" type="button">10 min</button>
+            <button class="chip" data-value="15" type="button">15 min</button>
+            <button class="chip" data-value="20" type="button">20 min</button>
+        </div>
+    </section>
+
+    <section class="question-card">
+        <div class="card-header">
+            <span class="question-number">4</span>
+            <h3 class="question-label">Résumé de séance conseillé</h3>
+        </div>
+
+        <div id="profile-summary" class="summary-box"></div>
+
+        <p class="settings-note">
+            Les réglages visuels de l'écran se font dans
+            <a class="inline-link" href="../settings/settings.html">Paramètres d'affichage</a>.
+        </p>
+    </section>
+
+    <button class="btn-save" id="btn-save" type="button">Enregistrer ce profil</button>
+    <p class="save-status" id="save-status" aria-live="polite"></p>
 </main>
 
 <script src="profile.js"></script>

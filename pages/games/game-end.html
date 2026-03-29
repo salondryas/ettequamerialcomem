@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MemoClair - Bravo !</title>
+    <title>MemoClair - Fin de séance</title>
     <script src="../../scripts/settings-apply.js"></script>
     <link rel="stylesheet" href="../../styles/global.css">
     <link rel="stylesheet" href="game-end.css">
@@ -32,22 +32,31 @@
     </div>
 
     <!-- Message principal -->
-    <h1 class="end-title">Bravo !</h1>
-    <p class="end-subtitle">C'est terminé pour aujourd'hui.</p>
-    <p class="end-message">Vous avez très bien joué, continuez comme ça !</p>
+    <p class="end-kicker">Séance MemoClair</p>
+    <h1 class="end-title">Merci pour ce moment</h1>
+    <p class="end-subtitle" id="end-subtitle">La séance d'aujourd'hui est terminée.</p>
+    <p class="end-message">Vous pouvez revenir plus tard pour un autre souvenir, une autre routine ou un nouveau moment à deux.</p>
 
-    <!-- Durée de la session -->
-    <div class="end-duration" id="end-duration" hidden>
-        <span class="end-duration__icon" aria-hidden="true">⏱️</span>
-        <span class="end-duration__text" id="duration-text">Session : 0 min</span>
+    <div class="end-summary">
+        <p class="end-summary__eyebrow">Dernière activité</p>
+        <h2 class="end-summary__title" id="end-session-title">Moment MemoClair</h2>
+        <p class="end-summary__text" id="end-session-note">
+            Un moment court, guidé et sans mise en échec visible.
+        </p>
     </div>
+
+<!--    &lt;!&ndash; Durée de la session &ndash;&gt; on doit pas l'affiché a l'accuilli-->
+<!--    <div class="end-duration" id="end-duration" hidden>-->
+<!--        <span class="end-duration__icon" aria-hidden="true">⏱️</span>-->
+<!--        <span class="end-duration__text" id="duration-text">Session : 0 min</span>-->
+<!--    </div>-->
 
     <!-- Actions -->
     <div class="end-actions">
         <a href="games.html" class="btn-primary">
-            Jouer encore
+            Revenir aux jeux
         </a>
-        <a href="../index/index.html" class="btn-secondary">
+        <a href="../../index/index.html" class="btn-secondary">
             Retour à l'accueil
         </a>
     </div>
