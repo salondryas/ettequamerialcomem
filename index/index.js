@@ -3,7 +3,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Initialisation du patient par défaut si vide
     if (!localStorage.getItem('selectedPatient')) {
-        localStorage.setItem('selectedPatient', 'Marcel');
+        localStorage.setItem('selectedPatient', 'Jean');
     }
 
     const cards = document.querySelectorAll('.card');
@@ -19,5 +19,5 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    console.log("Accueil MemoClair : pret.");
+    console.log("Accueil MemoClair : Prêt.");
 });

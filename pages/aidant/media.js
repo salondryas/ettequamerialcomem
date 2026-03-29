@@ -4,17 +4,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const galleryCount = document.getElementById('gallery-count');
     const fileInput = document.getElementById('file-input');
     const dropzone = document.getElementById('dropzone');
-    const themesEl = document.getElementById('patient-themes');
-    const patientThemeNameEl = document.getElementById('patient-theme-name');
-
-    const themeLabels = {
-        famille: 'famille',
-        quotidien: 'quotidien',
-        musique: 'musique',
-        enfance: 'enfance',
-        metier: 'métier',
-        lieux: 'lieux connus'
-    };
 
     // --- LOGIQUE PATIENT ---
 
@@ -26,7 +15,6 @@ document.addEventListener('DOMContentLoaded', function () {
     function loadMedia() {
         const patient = getCurrentPatient();
         document.getElementById('patient-name').textContent = patient;
-        if (patientThemeNameEl) patientThemeNameEl.textContent = patient;
 
         const savedMedia = localStorage.getItem(`media_${patient}`);
         galleryGrid.innerHTML = ''; // Vider la galerie actuelle
@@ -41,7 +29,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 renderThumb('Famille Noël', 'image');
             }
         }
-        updateThemes(patient);
         updateCount();
     }
 
@@ -78,24 +65,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const thumbs = galleryGrid.querySelectorAll('.thumb');
         galleryCount.textContent = '(' + thumbs.length + ')';
         galleryEmpty.hidden = thumbs.length > 0;
-    }
-
-    function updateThemes(patient) {
-        if (!themesEl) return;
-
-        const rawProfile = localStorage.getItem(`mc_profile_${patient}`);
-        if (!rawProfile) {
-            themesEl.textContent = 'famille, quotidien';
-            return;
-        }
-
-        try {
-            const profile = JSON.parse(rawProfile);
-            const labels = (profile.themes || ['famille', 'quotidien']).map((theme) => themeLabels[theme] || theme);
-            themesEl.textContent = labels.join(', ');
-        } catch (error) {
-            themesEl.textContent = 'famille, quotidien';
-        }
     }
 
     // --- ÉVÉNEMENTS ---

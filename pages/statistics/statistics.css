@@ -1,8 +1,7 @@
+/* pages/statistics/statistics.css */
+
 .stats-body {
-    background:
-        radial-gradient(circle at top left, rgba(95, 138, 111, 0.08), transparent 24%),
-        radial-gradient(circle at bottom right, rgba(215, 168, 87, 0.12), transparent 28%),
-        #F5F3EF;
+    background: #F5F3EF;
     margin: 0;
     min-height: 100vh;
     display: flex;
@@ -10,55 +9,39 @@
 }
 
 .stats-page {
-    max-width: 1120px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 2.4rem 2rem 4rem;
+    padding: 2rem 1.5rem 4rem;
     width: 100%;
 }
 
+/* ── Sélecteur patient ── */
 .patient-bar {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
     gap: 1rem;
     margin-bottom: 2rem;
     font-weight: 600;
-    color: var(--color-text-muted);
+    color: #555;
     font-size: 1rem;
-    background: rgba(255, 255, 255, 0.84);
-    border: 1px solid var(--color-line);
-    box-shadow: var(--shadow-soft);
-    border-radius: 24px;
-    padding: 1rem 1.2rem;
 }
 
 .patient-bar select {
     font-size: 1rem;
     font-weight: 600;
-    border: 1px solid var(--color-line);
-    border-radius: 999px;
-    padding: 0.7rem 1rem;
+    border: 2px solid #6B8F71;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
     background: white;
     cursor: pointer;
-    color: var(--color-text);
+    color: #333;
 }
 
-.warning-card {
-    background: linear-gradient(180deg, rgba(255, 247, 232, 0.96) 0%, rgba(255, 255, 255, 0.92) 100%);
-    border: 1px solid var(--color-warm-border);
-    color: #6B5A3C;
-    border-radius: 24px;
-    padding: 1rem 1.25rem;
-    margin-bottom: 1.5rem;
-    line-height: 1.5;
-    font-weight: 500;
-    box-shadow: var(--shadow-soft);
-}
-
+/* ── Titres de section ── */
 .section-title {
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     font-weight: 700;
-    color: var(--color-text);
+    color: #444;
     margin: 0 0 1.5rem 0;
     display: flex;
     align-items: center;
@@ -71,19 +54,19 @@
     color: #9CA3AF;
 }
 
+/* ── SECTION DONUTS ── */
 .global-section {
-    background: rgba(255, 255, 255, 0.88);
-    border-radius: 30px;
+    background: white;
+    border-radius: 16px;
     padding: 2rem;
     margin-bottom: 2rem;
-    box-shadow: var(--shadow-soft);
-    border: 1px solid var(--color-line);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
 }
 
 .donuts-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.3rem;
+    gap: 2rem;
 }
 
 .donut-card {
@@ -91,10 +74,6 @@
     flex-direction: column;
     align-items: center;
     gap: 0.75rem;
-    border-radius: 24px;
-    padding: 1.25rem;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(247, 246, 242, 0.96) 100%);
-    border: 1px solid var(--color-line);
 }
 
 .donut-wrap {
@@ -218,19 +197,19 @@
 }
 
 .session-card {
-    background: rgba(255, 255, 255, 0.92);
-    border-radius: 22px;
+    background: white;
+    border-radius: 14px;
     padding: 1.25rem 1.5rem;
-    box-shadow: var(--shadow-soft);
-    border: 1px solid var(--color-line);
-    transition: border-color 0.2s, transform 0.2s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    border-left: 4px solid #EAEAEA;
+    transition: border-color 0.2s;
 }
 
 .session-card:hover {
-    border-color: var(--color-primary-mid);
-    transform: translateY(-1px);
+    border-left-color: #6B8F71;
 }
 
+/* Header de la card */
 .session-card-header {
     display: flex;
     justify-content: space-between;
@@ -282,19 +261,9 @@
     border-radius: 999px;
 }
 
-.badge-support {
-    font-size: 0.85rem;
-    font-weight: 700;
-    padding: 0.3rem 0.85rem;
-    border-radius: 999px;
-}
-
 .score-good { background: #E8F5E9; color: #2E7D32; }
 .score-mid  { background: #FFF3E0; color: #8B5E00; }
 .score-low  { background: #FFEBEE; color: #C62828; }
-.support-soft { background: #E8F5E9; color: #2E7D32; }
-.support-mid  { background: #FFF3E0; color: #8B5E00; }
-.support-high { background: #FFEBEE; color: #C62828; }
 
 .badge-anxiety {
     font-size: 0.82rem;
@@ -315,7 +284,7 @@
     grid-template-columns: 1fr 220px;
     gap: 1.5rem;
     padding-top: 1rem;
-    border-top: 1px solid rgba(95, 138, 111, 0.12);
+    border-top: 1px solid #F0F0F0;
 }
 
 .col-title {
@@ -327,6 +296,7 @@
     margin: 0 0 0.6rem 0;
 }
 
+/* Liste d'erreurs */
 .errors-list {
     list-style: none;
     margin: 0;
@@ -361,31 +331,7 @@
     font-weight: 600;
 }
 
-.indicator-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-}
-
-.indicator-item {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    color: #555;
-    font-size: 0.92rem;
-}
-
-.indicator-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #6B8F71;
-    flex-shrink: 0;
-}
-
+/* Aide apportée */
 .assistance-val {
     font-size: 0.95rem;
     font-weight: 700;
@@ -402,18 +348,7 @@
     font-style: italic;
 }
 
-.support-reading {
-    font-size: 0.92rem;
-    color: #666;
-    margin: 0;
-}
-
-.next-step {
-    margin-top: 0.5rem;
-    color: var(--color-text);
-    line-height: 1.5;
-}
-
+/* ── Responsive ── */
 @media (max-width: 680px) {
     .donuts-row {
         grid-template-columns: 1fr;
@@ -421,9 +356,5 @@
 
     .session-card-body {
         grid-template-columns: 1fr;
-    }
-
-    .stats-page {
-        padding: 1.5rem 1rem 3rem;
     }
 }

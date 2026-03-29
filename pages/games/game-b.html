@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="../../styles/global.css">
     <link rel="stylesheet" href="game-b.css">
 </head>
-<body class="memory-body">
+<body>
 
 <main class="game-container">
 
@@ -18,57 +18,33 @@
                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="15 18 9 12 15 6"/>
             </svg>
-            Retour aux jeux
+            Retour
         </a>
-
-        <div class="game-header__content">
-            <p class="game-kicker">Jeu B · souvenir et réminiscence</p>
-            <h1 class="game-title">Mémoire &amp; Réminiscence</h1>
-            <p class="game-subtitle">
-                Laissez revenir une personne, un lieu, une ambiance ou une émotion.
-                Il n'est jamais nécessaire de retrouver une réponse exacte.
-            </p>
-        </div>
-
-        <div class="game-header__status">
-            <span class="status-pill" id="patient-pill">Marcel</span>
-            <span class="status-pill status-pill--warm" id="memory-counter">Souvenir 1 / 3</span>
-        </div>
+        <h1 class="game-title">Mémoire &amp; Réminiscence</h1>
     </header>
 
-    <section class="memory-layout">
-        <article class="memory-stage">
-            <div class="memory-meta">
-                <span class="memory-source" id="memory-source">Souvenir personnel</span>
-                <span class="memory-caption" id="memory-caption">Photo personnelle</span>
-            </div>
+    <div class="photo-frame" role="img" aria-label="Photo personnelle">
+        <svg viewBox="0 0 280 240" aria-hidden="true">
+            <rect width="280" height="240" rx="16" fill="#EEF5EF"/>
+            <circle cx="240" cy="48" r="32" fill="#FAD07A" opacity="0.7"/>
+            <circle cx="140" cy="90" r="44" fill="#D4A96A"/>
+            <path d="M72 240 Q72 170 140 162 Q208 170 208 240 Z" fill="#A8C4A2"/>
+            <path d="M118 162 Q140 178 162 162" fill="none" stroke="#6B8F71" stroke-width="4" stroke-linecap="round"/>
+            <text x="140" y="228" text-anchor="middle" font-size="14" fill="#9CA3AF" font-family="Inter, sans-serif">
+                Photo personnelle
+            </text>
+        </svg>
+    </div>
 
-            <div class="photo-frame" id="memory-frame" role="img" aria-label="Support de souvenir"></div>
-        </article>
+    <p class="game-question">Qui est cette personne ?</p>
 
-        <aside class="memory-guide">
-            <p class="memory-guide__eyebrow">Réminiscence guidée</p>
-            <h2 class="memory-question" id="memory-question">Chargement...</h2>
-            <p class="memory-helper" id="memory-helper">Prenez votre temps. Une impression ou un souvenir partiel suffisent.</p>
-
-            <div class="memory-prompts" id="memory-prompts" aria-label="Repères de conversation"></div>
-
-            <div class="memory-support-box" id="memory-support-box">
-                Vous pouvez simplement dire si ce souvenir semble familier, agréable ou lointain.
-            </div>
-        </aside>
-    </section>
-
-    <section class="memory-actions-panel">
-        <section class="choices" id="choices-container" aria-label="Choisissez la proposition qui vous convient"></section>
-
-        <div class="memory-actions">
-            <button class="btn-soft-hint" id="btn-soft-hint" type="button">Besoin d'un repère doux</button>
-            <button class="btn-passer" id="btn-passer" type="button">Passer ce souvenir</button>
-        </div>
+    <section class="choices" aria-label="Choisissez la bonne réponse">
+        <button class="choice-btn choice-btn--correct" data-correct="true">Nathalie, ma femme</button>
+        <button class="choice-btn" data-correct="false">Hélène, ma sœur</button>
     </section>
 
     <div class="feedback" id="feedback" aria-live="polite" hidden></div>
+
 </main>
 
 <script src="game-b.js"></script>

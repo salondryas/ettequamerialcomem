@@ -21,13 +21,13 @@ class McNavbar extends HTMLElement {
         const homeHref = '../../index/index.html';
 
         // Récupération du patient actuel
-        const currentPatient = localStorage.getItem('selectedPatient') || 'Marcel';
+        const currentPatient = localStorage.getItem('selectedPatient') || 'Jean';
 
         const links = [
             { key: 'profile',    href: prefix + 'profile.html',   label: 'Profil'          },
             { key: 'media',      href: prefix + 'media.html',     label: 'Médias'          },
             { key: 'statistics', href: statsHref,                  label: 'Statistiques'    },
-            { key: 'home',       href: homeHref,                   label: 'Accueil'         },
+            { key: 'logout',     href: homeHref,                   label: 'Déconnexion', logout: true },
         ];
 
         this.innerHTML = `
@@ -36,15 +36,15 @@ class McNavbar extends HTMLElement {
     
     <div class="navbar__center">
         <select id="patient-selector" class="patient-select">
-            <option value="Marcel" ${currentPatient === 'Marcel' ? 'selected' : ''}>Marcel</option>
             <option value="Jean" ${currentPatient === 'Jean' ? 'selected' : ''}>Jean</option>
-            <option value="Paul" ${currentPatient === 'Paul' ? 'selected' : ''}>Paul</option>
+            <option value="Marie" ${currentPatient === 'Marie' ? 'selected' : ''}>Marie</option>
+            <option value="Pierre" ${currentPatient === 'Pierre' ? 'selected' : ''}>Pierre</option>
         </select>
     </div>
 
     <div class="navbar__links">
         ${links.map(l =>
-            `<a href="${l.href}" class="nav-item${l.key === active ? ' active' : ''}">${l.label}</a>`
+            `<a href="${l.href}" class="nav-item${l.key === active ? ' active' : ''}${l.logout ? ' btn-logout' : ''}">${l.label}</a>`
         ).join('\n        ')}
     </div>
 </nav>`;
@@ -55,7 +55,6 @@ class McNavbar extends HTMLElement {
             selector.addEventListener('change', (e) => {
                 const newPatient = e.target.value;
                 localStorage.setItem('selectedPatient', newPatient);
-                sessionStorage.setItem('activePatient', newPatient.toLowerCase());
 
                 // On prévient la page actuelle que le patient a changé
                 window.dispatchEvent(new CustomEvent('patientChanged', { detail: newPatient }));

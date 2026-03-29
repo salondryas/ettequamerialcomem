@@ -19,7 +19,7 @@
  */
 class McGameCard extends HTMLElement {
     static get observedAttributes() {
-        return ['card-title', 'desc', 'href', 'icon-type', 'duo', 'focus', 'duration', 'memory-axis', 'bullets', 'recommended'];
+        return ['card-title', 'desc', 'href', 'icon-type', 'duo'];
     }
 
     connectedCallback()        { this._render(); }
@@ -31,11 +31,6 @@ class McGameCard extends HTMLElement {
         const href     = this.getAttribute('href')       || '#';
         const iconType = this.getAttribute('icon-type')  || 'associations';
         const hasDuo   = this.hasAttribute('duo');
-        const focus    = this.getAttribute('focus')      || '';
-        const duration = this.getAttribute('duration')   || '';
-        const memoryAxis = this.getAttribute('memory-axis') || '';
-        const bullets = (this.getAttribute('bullets') || '').split('|').filter(Boolean);
-        const isRecommended = this.hasAttribute('recommended');
 
         const icons = {
             associations: `<svg viewBox="0 0 100 100" aria-hidden="true">
@@ -65,36 +60,20 @@ class McGameCard extends HTMLElement {
 
         const duoSection = hasDuo ? `
                 <div class="duo-toggle" id="duo-section">
-                    <div class="duo-toggle__row">
-                        <span class="duo-toggle__label">Activer le mode duo</span>
-                        <label class="toggle-switch" aria-label="Activer le mode duo">
-                            <input type="checkbox" id="duo-mode-toggle">
-                            <span class="toggle-slider"></span>
-                        </label>
-                    </div>
-                    <p class="duo-toggle__copy">L aidant reçoit des suggestions discrètes pour accompagner le souvenir sans corriger frontalement.</p>
+                    <span class="duo-toggle__label">Mode Duo</span>
+                    <label class="toggle-switch" aria-label="Activer le mode duo">
+                        <input type="checkbox" id="duo-mode-toggle">
+                        <span class="toggle-slider"></span>
+                    </label>
                     <span class="duo-badge" id="duo-badge" aria-live="polite"></span>
                 </div>` : '';
 
-        const bulletsHtml = bullets.length
-            ? `<ul class="game-card__bullets">${bullets.map((item) => `<li>${item}</li>`).join('')}</ul>`
-            : '';
-
         this.innerHTML = `
-<article class="game-card${isRecommended ? ' is-recommended' : ''}">
-    <div class="game-card__top">
-        <span class="game-card__focus">${focus}</span>
-        <div class="game-card__icon">${iconSvg}</div>
-    </div>
+<article class="game-card">
+    <div class="game-card__icon">${iconSvg}</div>
     <div class="game-card__body">
         <h2 class="game-card__title">${title}</h2>
-        <p class="game-card__desc">${desc}</p>
-        <div class="game-card__meta">
-            <span class="game-card__chip">${duration}</span>
-            <span class="game-card__chip">${memoryAxis}</span>
-        </div>
-        ${bulletsHtml}
-        ${duoSection}
+        <p class="game-card__desc">${desc}</p>${duoSection}
         <a href="${href}" class="btn-jouer"${hasDuo ? ' id="btn-jouer-b"' : ''}>Jouer</a>
     </div>
 </article>`;

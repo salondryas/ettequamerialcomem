@@ -1,271 +1,273 @@
 // pages/statistics/statistics.js
 
+// ─── DONNÉES PATIENTS ───────────────────────────────────────────────────────
 const PATIENTS = {
     marcel: {
         sessions: [
             {
-                date: '28/03/2026',
-                time: '10h15',
-                duration: 12,
-                game: 'Memoire & Reminiscence',
-                latency: 8,
-                hints: 1,
-                touchProfile: 'touches hesitantes mais ciblees',
-                stopMoment: 'jusqu au bout',
-                supportLevel: 'modere',
-                emotionalState: 'apaise',
-                nextStep: 'rester sur les souvenirs familiaux simples'
+                date: "23/03/2026", time: "10h15", duration: 12,
+                game: "Mémoire & Réminiscence",
+                score: { correct: 4, total: 6 },
+                errors: [
+                    { label: "Hélène confondue avec Isabelle", category: "faces" },
+                    { label: "Photo de mariage non reconnue",   category: "souvenirs" }
+                ],
+                anxiety: "Apaisé",   anxietyLevel: 1,
+                assistance: false
             },
             {
-                date: '26/03/2026',
-                time: '14h30',
-                duration: 6,
-                game: 'Associations du Quotidien',
-                latency: 11,
-                hints: 2,
-                touchProfile: 'double appui et besoin de recentrage',
-                stopMoment: 'arret au milieu',
-                supportLevel: 'important',
-                emotionalState: 'fatigue apres quelques minutes',
-                nextStep: 'raccourcir la prochaine seance a 5 minutes'
+                date: "22/03/2026", time: "14h30", duration: 5,
+                game: "Associations du Quotidien",
+                score: { correct: 2, total: 4 },
+                errors: [
+                    { label: "Bouilloire confondue avec Cafetière", category: "objects" },
+                    { label: "Sousplat confondu avec Assiette",     category: "objects" }
+                ],
+                anxiety: "Agité",    anxietyLevel: 4,
+                assistance: true
             },
             {
-                date: '24/03/2026',
-                time: '10h00',
-                duration: 15,
-                game: 'Memoire & Reminiscence',
-                latency: 6,
-                hints: 0,
-                touchProfile: 'regard stable et choix apaises',
-                stopMoment: 'jusqu au bout',
-                supportLevel: 'leger',
-                emotionalState: 'souriant et disponible',
-                nextStep: 'reprendre les photos de mariage et les chansons connues'
+                date: "20/03/2026", time: "10h00", duration: 15,
+                game: "Mémoire & Réminiscence",
+                score: { correct: 7, total: 10 },
+                errors: [
+                    { label: "Tante Hélène non reconnue",           category: "faces" },
+                    { label: "Lieu de vacances non identifié",       category: "souvenirs" },
+                    { label: "Poêle confondue avec Casserole",       category: "objects" }
+                ],
+                anxiety: "Très apaisé", anxietyLevel: 1,
+                assistance: false
+            },
+            {
+                date: "18/03/2026", time: "10h30", duration: 10,
+                game: "Mémoire & Réminiscence",
+                score: { correct: 3, total: 6 },
+                errors: [
+                    { label: "Cousin Pierre non reconnu",           category: "faces" },
+                    { label: "Cousin Pierre confondu avec Bernard",  category: "faces" },
+                    { label: "Maison d'enfance non reconnue",        category: "souvenirs" }
+                ],
+                anxiety: "Légèrement agité", anxietyLevel: 3,
+                assistance: true
+            },
+            {
+                date: "16/03/2026", time: "09h45", duration: 14,
+                game: "Associations du Quotidien",
+                score: { correct: 3, total: 4 },
+                errors: [
+                    { label: "Cafetière confondue avec Bouilloire",  category: "objects" }
+                ],
+                anxiety: "Calme",    anxietyLevel: 2,
+                assistance: false
             }
         ]
     },
     jean: {
         sessions: [
             {
-                date: '28/03/2026',
-                time: '09h00',
-                duration: 18,
-                game: 'Associations du Quotidien',
-                latency: 5,
-                hints: 0,
-                touchProfile: 'gestes assures',
-                stopMoment: 'jusqu au bout',
-                supportLevel: 'leger',
-                emotionalState: 'calme',
-                nextStep: 'augmenter legerement la variete des scenes'
+                date: "23/03/2026", time: "09h00", duration: 18,
+                game: "Associations du Quotidien",
+                score: { correct: 6, total: 8 },
+                errors: [
+                    { label: "Bouilloire confondue avec Cafetière",  category: "objects" },
+                    { label: "Sousplat confondu avec Soucoupe",       category: "objects" }
+                ],
+                anxiety: "Calme",    anxietyLevel: 1,
+                assistance: false
             },
             {
-                date: '25/03/2026',
-                time: '09h30',
-                duration: 14,
-                game: 'Memoire & Reminiscence',
-                latency: 7,
-                hints: 1,
-                touchProfile: 'hesitation au demarrage puis engagement',
-                stopMoment: 'jusqu au bout',
-                supportLevel: 'modere',
-                emotionalState: 'curieux mais prudent',
-                nextStep: 'rester sur des supports personnels tres lisibles'
+                date: "21/03/2026", time: "09h30", duration: 20,
+                game: "Mémoire & Réminiscence",
+                score: { correct: 5, total: 8 },
+                errors: [
+                    { label: "Tante Marie non reconnue",             category: "faces" },
+                    { label: "Tante Marie confondue avec voisine",    category: "faces" },
+                    { label: "Lieu de mariage non identifié",         category: "souvenirs" }
+                ],
+                anxiety: "Légèrement préoccupé", anxietyLevel: 2,
+                assistance: true
             },
             {
-                date: '22/03/2026',
-                time: '10h00',
-                duration: 9,
-                game: 'Associations du Quotidien',
-                latency: 9,
-                hints: 1,
-                touchProfile: 'glissement du doigt sur les bords',
-                stopMoment: 'arret en fin de seance',
-                supportLevel: 'modere',
-                emotionalState: 'fatigue legere en fin de parcours',
-                nextStep: 'conserver les grands boutons et reduire la densite'
+                date: "19/03/2026", time: "10h00", duration: 22,
+                game: "Associations du Quotidien",
+                score: { correct: 8, total: 10 },
+                errors: [
+                    { label: "Casserole confondue avec Poêle",        category: "objects" },
+                    { label: "Verre confondu avec Tasse",              category: "objects" }
+                ],
+                anxiety: "Très apaisé", anxietyLevel: 1,
+                assistance: false
             }
         ]
     },
     paul: {
         sessions: [
             {
-                date: '27/03/2026',
-                time: '16h00',
-                duration: 24,
-                game: 'Memoire & Reminiscence',
-                latency: 4,
-                hints: 0,
-                touchProfile: 'navigation fluide',
-                stopMoment: 'jusqu au bout',
-                supportLevel: 'leger',
-                emotionalState: 'tres engage',
-                nextStep: 'proposer davantage de souvenirs autobiographiques'
+                date: "22/03/2026", time: "16h00", duration: 25,
+                game: "Mémoire & Réminiscence",
+                score: { correct: 11, total: 12 },
+                errors: [
+                    { label: "Photo de vacances lieu imprécis",       category: "souvenirs" }
+                ],
+                anxiety: "Très enthousiaste", anxietyLevel: 1,
+                assistance: false
             },
             {
-                date: '24/03/2026',
-                time: '15h30',
-                duration: 21,
-                game: 'Associations du Quotidien',
-                latency: 5,
-                hints: 0,
-                touchProfile: 'touches precises et rythme stable',
-                stopMoment: 'jusqu au bout',
-                supportLevel: 'leger',
-                emotionalState: 'concentre',
-                nextStep: 'introduire des sequences de routine plus longues'
+                date: "19/03/2026", time: "15h30", duration: 28,
+                game: "Associations du Quotidien",
+                score: { correct: 13, total: 14 },
+                errors: [
+                    { label: "Poêle confondue avec Casserole",        category: "objects" }
+                ],
+                anxiety: "Calme",    anxietyLevel: 1,
+                assistance: false
             }
         ]
     }
 };
 
+// ─── CONSTANTES SVG DONUT ───────────────────────────────────────────────────
 const R   = 50;
-const C   = 2 * Math.PI * R;
+const C   = 2 * Math.PI * R; // ≈ 314.16
 
+// ─── INIT ────────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
     const sel = document.getElementById('patient-select');
-    const initialPatient = getCurrentPatientId();
-
-    sel.value = initialPatient;
-    sel.addEventListener('change', (event) => {
-        syncPatientStorage(event.target.value);
-        loadPatient(event.target.value);
-    });
-    loadPatient(initialPatient);
+    sel.addEventListener('change', e => loadPatient(e.target.value));
+    loadPatient('marcel');
 });
 
-function getCurrentPatientId() {
-    const selectedPatient = (localStorage.getItem('selectedPatient') || '').toLowerCase();
-    const activePatient = (sessionStorage.getItem('activePatient') || '').toLowerCase();
-    return PATIENTS[selectedPatient] ? selectedPatient : PATIENTS[activePatient] ? activePatient : 'marcel';
-}
-
-function syncPatientStorage(patientId) {
-    const patientName = `${patientId.charAt(0).toUpperCase()}${patientId.slice(1)}`;
-    localStorage.setItem('selectedPatient', patientName);
-    sessionStorage.setItem('activePatient', patientId);
-}
-
+// ─── CHARGEMENT PATIENT ──────────────────────────────────────────────────────
 function loadPatient(id) {
     const { sessions } = PATIENTS[id];
     renderDonuts(sessions);
     renderSessions(sessions);
 }
 
+// ─── DONUTS ──────────────────────────────────────────────────────────────────
 function renderDonuts(sessions) {
-    const totalSessions = sessions.length || 1;
-    const finishedSessions = sessions.filter((session) => session.stopMoment === 'jusqu au bout').length;
-    const completionPct = Math.round((finishedSessions / totalSessions) * 100);
 
-    setDonut('donut-success-fill', completionPct, '#6B8F71');
-    document.getElementById('donut-success-pct').textContent = completionPct;
+    // ── Donut 1 : Taux de réussite ──
+    const totalCorrect = sessions.reduce((s, x) => s + x.score.correct, 0);
+    const totalQ       = sessions.reduce((s, x) => s + x.score.total,   0);
+    const successPct   = totalQ ? Math.round((totalCorrect / totalQ) * 100) : 0;
+
+    setDonut('donut-success-fill', successPct, '#6B8F71');
+    document.getElementById('donut-success-pct').textContent = successPct;
     document.getElementById('donut-success-sub').textContent =
-        `${finishedSessions} seances sur ${totalSessions}`;
+        `${totalCorrect} bonnes réponses sur ${totalQ}`;
 
-    const hintSignals = sessions.reduce((sum, session) => sum + session.hints, 0);
-    const guidanceSignals = sessions.filter((session) => session.supportLevel !== 'leger').length;
-    const earlyStops = sessions.filter((session) => session.stopMoment !== 'jusqu au bout').length;
-    const supportTotal = hintSignals + guidanceSignals + earlyStops || 1;
+    // ── Donut 2 : Répartition des erreurs ──
+    const allErrors = sessions.flatMap(s => s.errors);
+    const total     = allErrors.length || 1;
+    const faces     = allErrors.filter(e => e.category === 'faces').length;
+    const objects   = allErrors.filter(e => e.category === 'objects').length;
+    const souvenirs = allErrors.filter(e => e.category === 'souvenirs').length;
 
-    const pFaces = Math.round((hintSignals / supportTotal) * 100);
-    const pObj = Math.round((guidanceSignals / supportTotal) * 100);
-    const pSouv = Math.round((earlyStops / supportTotal) * 100);
+    const pFaces = Math.round((faces     / total) * 100);
+    const pObj   = Math.round((objects   / total) * 100);
+    const pSouv  = Math.round((souvenirs / total) * 100);
 
     setMultiDonut([
         { id: 'donut-err-faces',     pct: pFaces, color: '#E07070' },
         { id: 'donut-err-objects',   pct: pObj,   color: '#D4A96A' },
         { id: 'donut-err-souvenirs', pct: pSouv,  color: '#7B9FD4' }
     ]);
-    document.getElementById('donut-err-total').textContent = hintSignals + guidanceSignals + earlyStops;
-    document.getElementById('leg-faces').textContent = `Indices ${pFaces} %`;
-    document.getElementById('leg-objects').textContent = `Guidage verbal ${pObj} %`;
-    document.getElementById('leg-souvenirs').textContent = `Arrets precoces ${pSouv} %`;
+    document.getElementById('donut-err-total').textContent = allErrors.length;
+    document.getElementById('leg-faces').textContent     = `Proches ${pFaces} %`;
+    document.getElementById('leg-objects').textContent   = `Objets ${pObj} %`;
+    document.getElementById('leg-souvenirs').textContent = `Souvenirs ${pSouv} %`;
 
-    const sessA = sessions.filter((session) => session.game === 'Associations du Quotidien').length;
-    const sessB = sessions.filter((session) => session.game === 'Memoire & Reminiscence').length;
-    const pA = Math.round((sessA / totalSessions) * 100);
-    const pB = Math.round((sessB / totalSessions) * 100);
+    // ── Donut 3 : Répartition par jeu ──
+    const totalSess = sessions.length;
+    const sessA     = sessions.filter(s => s.game === 'Associations du Quotidien').length;
+    const sessB     = sessions.filter(s => s.game === 'Mémoire & Réminiscence').length;
+    const pA        = Math.round((sessA / totalSess) * 100);
+    const pB        = Math.round((sessB / totalSess) * 100);
 
     setMultiDonut([
         { id: 'donut-game-a', pct: pA, color: '#D4A96A' },
         { id: 'donut-game-b', pct: pB, color: '#6B8F71'  }
     ]);
-    document.getElementById('donut-sessions-total').textContent = totalSessions;
+    document.getElementById('donut-sessions-total').textContent = totalSess;
     document.getElementById('leg-gameA').textContent = `Associations ${pA} %`;
-    document.getElementById('leg-gameB').textContent = `Reminiscence ${pB} %`;
+    document.getElementById('leg-gameB').textContent = `Mémoire ${pB} %`;
 }
 
+// Donut simple (1 arc)
 function setDonut(id, pct, color) {
     const el  = document.getElementById(id);
     const arc = (pct / 100) * C;
     el.style.stroke           = color;
     el.style.strokeDasharray  = `${arc} ${C}`;
-    el.style.strokeDashoffset = C * 0.25;
+    el.style.strokeDashoffset = C * 0.25; // départ à 12h
 }
 
+// Donut multi-segments
 function setMultiDonut(segments) {
-    let offset = C * 0.25;
-    segments.forEach((segment) => {
-        const el  = document.getElementById(segment.id);
-        const arc = (segment.pct / 100) * C;
-        el.style.stroke = segment.color;
+    let offset = C * 0.25; // départ à 12h
+    segments.forEach(seg => {
+        const el  = document.getElementById(seg.id);
+        const arc = (seg.pct / 100) * C;
+        el.style.stroke           = seg.color;
         el.style.strokeDasharray  = `${arc} ${C}`;
         el.style.strokeDashoffset = -offset + C * 0.25;
         offset += arc;
     });
 }
 
+// ─── LISTE DES SESSIONS ──────────────────────────────────────────────────────
 function renderSessions(sessions) {
     const list = document.getElementById('sessions-list');
     const count = document.getElementById('sessions-count');
     list.innerHTML = '';
     count.textContent = `(${sessions.length})`;
 
-    sessions.forEach((session) => {
-        const supportClass = session.supportLevel === 'leger'
-            ? 'support-soft'
-            : session.supportLevel === 'modere'
-                ? 'support-mid'
-                : 'support-high';
+    sessions.forEach(session => {
+        const pct      = Math.round((session.score.correct / session.score.total) * 100);
+        const scoreClass = pct >= 70 ? 'score-good' : pct >= 50 ? 'score-mid' : 'score-low';
+        const anxClass   = anxietyClass(session.anxietyLevel);
 
-        const indicatorsHtml = [
-            `Temps moyen avant reponse : ${session.latency} s`,
-            `Indices declenches : ${session.hints}`,
-            `Interactions tactiles : ${session.touchProfile}`,
-            `Moment d'arret : ${session.stopMoment}`
-        ].map((label) => `
-            <li class="indicator-item">
-                <span class="indicator-dot"></span>
-                ${label}
-            </li>
-        `).join('');
+        const errorsHtml = session.errors.length
+            ? session.errors.map(e => `
+                <li class="error-item error-${e.category}">
+                    <span class="error-dot"></span>
+                    ${e.label}
+                </li>`).join('')
+            : '<li class="error-none">Aucune erreur ✓</li>';
 
         const card = document.createElement('div');
         card.className = 'session-card';
         card.innerHTML = `
             <div class="session-card-header">
                 <div class="session-meta">
-                    <span class="session-date">${session.date} a ${session.time}</span>
+                    <span class="session-date">${session.date} à ${session.time}</span>
                     <span class="session-game">${session.game}</span>
                 </div>
                 <div class="session-badges">
                     <span class="badge-duration">${session.duration} min</span>
-                    <span class="badge-support ${supportClass}">Accompagnement ${session.supportLevel}</span>
+                    <span class="badge-score ${scoreClass}">${session.score.correct}/${session.score.total} — ${pct} %</span>
                 </div>
             </div>
 
             <div class="session-card-body">
                 <div class="session-col">
-                    <h4 class="col-title">Repères observes</h4>
-                    <ul class="indicator-list">${indicatorsHtml}</ul>
+                    <h4 class="col-title">Erreurs fréquentes</h4>
+                    <ul class="errors-list">${errorsHtml}</ul>
                 </div>
                 <div class="session-col">
-                    <h4 class="col-title">Pour la prochaine seance</h4>
-                    <p class="support-reading">Etat observe : ${session.emotionalState}</p>
-                    <p class="next-step">${session.nextStep}</p>
+                    <h4 class="col-title">Aide apportée</h4>
+                    <p class="assistance-val ${session.assistance ? 'asst-yes' : 'asst-no'}">
+                        ${session.assistance ? 'Oui — guidage requis' : 'Non — autonome'}
+                    </p>
+                    <p class="anxiety-mention">État observé : ${session.anxiety}</p>
                 </div>
             </div>
         `;
         list.appendChild(card);
     });
+}
+
+function anxietyClass(level) {
+    return ['', 'anx-1', 'anx-2', 'anx-3', 'anx-4', 'anx-5'][level] || 'anx-2';
 }
